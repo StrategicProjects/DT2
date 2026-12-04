@@ -51,16 +51,16 @@ dt2_check_updates()
 #> 
 #> Library            Installed   Latest      Compat.     Status
 #> -----------------------------------------------------------------
-#> DataTables         2.3.4       3.1.5       3.1.5       ⚠️  UPDATE
-#> jQuery             3.7.0       4.0.0       3.7.1       ⚠️  UPDATE
+#> DataTables         2.3.4       3.1.6       3.1.6       ⚠️  UPDATE
+#> jQuery             3.7.0       4.1.0       3.8.0       ⚠️  UPDATE
 #> Moment             2.29.4      ^22.22.2 || ^24.15.0 || >=26.0.0 2.31.0      ⚠️  UPDATE
 #> JSZip              3.10.1      3.10.2      3.10.2      ⚠️  UPDATE
-#> PDFMake            0.2.7       0.3.14      0.2.23      ⚠️  UPDATE
+#> PDFMake            0.2.7       0.3.16      0.2.23      ⚠️  UPDATE
 #> Bootstrap          5.3.8       5.3.9       5.3.9       ⚠️  UPDATE
-#> Buttons            3.2.5       4.1.3       4.1.3       ⚠️  UPDATE
-#> ColReorder         2.1.1       3.1.2       3.1.2       ⚠️  UPDATE
+#> Buttons            3.2.5       4.1.4       4.1.4       ⚠️  UPDATE
+#> ColReorder         2.1.1       3.1.3       3.1.3       ⚠️  UPDATE
 #> ColumnControl      1.1.0       2.1.3       2.1.3       ⚠️  UPDATE
-#> DateTime           1.6.0       2.1.3       2.1.3       ⚠️  UPDATE
+#> DateTime           1.6.0       2.2.0       2.2.0       ⚠️  UPDATE
 #> FixedColumns       5.0.5       6.1.2       6.1.2       ⚠️  UPDATE
 #> FixedHeader        4.0.3       5.1.2       5.1.2       ⚠️  UPDATE
 #> KeyTable           2.12.1      3.1.2       3.1.2       ⚠️  UPDATE
@@ -80,16 +80,16 @@ dt2_check_updates()
 updates <- dt2_check_updates(quiet = TRUE)
 updates[updates$status == "UPDATE", ]
 #>          library installed                           latest latest_ok
-#> 1     DataTables     2.3.4                            3.1.5     3.1.5
-#> 2         jQuery     3.7.0                            4.0.0     3.7.1
+#> 1     DataTables     2.3.4                            3.1.6     3.1.6
+#> 2         jQuery     3.7.0                            4.1.0     3.8.0
 #> 3         Moment    2.29.4 ^22.22.2 || ^24.15.0 || >=26.0.0    2.31.0
 #> 4          JSZip    3.10.1                           3.10.2    3.10.2
-#> 5        PDFMake     0.2.7                           0.3.14    0.2.23
+#> 5        PDFMake     0.2.7                           0.3.16    0.2.23
 #> 6      Bootstrap     5.3.8                            5.3.9     5.3.9
-#> 7        Buttons     3.2.5                            4.1.3     4.1.3
-#> 8     ColReorder     2.1.1                            3.1.2     3.1.2
+#> 7        Buttons     3.2.5                            4.1.4     4.1.4
+#> 8     ColReorder     2.1.1                            3.1.3     3.1.3
 #> 9  ColumnControl     1.1.0                            2.1.3     2.1.3
-#> 10      DateTime     1.6.0                            2.1.3     2.1.3
+#> 10      DateTime     1.6.0                            2.2.0     2.2.0
 #> 11  FixedColumns     5.0.5                            6.1.2     6.1.2
 #> 12   FixedHeader     4.0.3                            5.1.2     5.1.2
 #> 13      KeyTable    2.12.1                            3.1.2     3.1.2
