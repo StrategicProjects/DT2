@@ -488,6 +488,63 @@ shinyApp(ui, server)
 ```
 
 
+### Download all filtered rows across pages
+
+With server-side processing, a browser-side CSV button has only the
+loaded page to export. Use a Shiny download handler with
+`input$tbl_rows_all` to write the matching records from the source data.
+
+Save the [four-row service requests CSV](https://spreadsheettoapp.ai/examples/service-requests.csv)
+from Spreadsheet to App beside `app.R`. The example displays one row per
+page so you can see the difference. Search for `Urgent`: the table shows
+one record at a time, but the CSV contains both `SR-104` and `SR-107`.
+A search with no matches exports the column headers alone. The table state
+distinguishes this case from a table that has yet to send its row indices.
+
+```{r}
+library(shiny)
+library(bslib)
+library(DT2)
+
+requests <- read.csv("service-requests.csv", colClasses = "character")
+
+ui <- page_fillable(
+  theme = bs_theme(version = 5),
+  padding = "1rem",
+  card(
+    card_header("Service requests"),
+    downloadButton("download", "Download filtered CSV"),
+    card_body(dt2_output("tbl"))
+  )
+)
+
+server <- function(input, output, session) {
+  dt2_bind_server("tbl", requests)
+
+  output$tbl <- render_dt2({
+    dt2(requests, options = list(
+      server_side = TRUE,
+      columns = names(requests),
+      pageLength = 1,
+      lengthChange = FALSE
+    ))
+  })
+
+  output$download <- downloadHandler(
+    filename = "filtered-requests.csv",
+    content = function(file) {
+      rows <- input$tbl_rows_all
+      no_matches <- isTRUE(input$tbl_state$page$recordsDisplay == 0)
+      req(!is.null(rows) || no_matches)
+      filtered <- requests[as.integer(rows), , drop = FALSE]
+      write.csv(filtered, file, row.names = FALSE)
+    }
+  )
+}
+
+shinyApp(ui, server)
+```
+
 ## Dataset Switcher with bslib
 
 A common dashboard pattern: let the user choose a dataset and a theme
